@@ -1,75 +1,113 @@
 import { useState } from 'react';
-import { ContactSection } from './components/ContactSection';
-import { FaqSection } from './components/FaqSection';
+import { BackToTop } from './components/BackToTop';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
-import { Hero } from './components/Hero';
 import { LegalModal, type LegalModalType } from './components/LegalModal';
-import { ProcessSection } from './components/ProcessSection';
-import { Services } from './components/Services';
 import { WorkModal } from './components/WorkModal';
-import { WorkShowcase } from './components/WorkShowcase';
-import type { ServiceId, WorkSpecimen } from './data/siteContent';
+import type { PortfolioProject, ServiceId } from './data/siteContent';
+import { useRouter } from './lib/router';
+import { AboutPage } from './pages/AboutPage';
+import { ContactPage } from './pages/ContactPage';
+import { FaqPage } from './pages/FaqPage';
+import { HomePage } from './pages/HomePage';
+import { ProcessPage } from './pages/ProcessPage';
+import { ServicesPage } from './pages/ServicesPage';
+import { SolutionsPage } from './pages/SolutionsPage';
+import { TechnologiesPage } from './pages/TechnologiesPage';
+import { WorkPage } from './pages/WorkPage';
 
 export default function App() {
-  const [selectedService, setSelectedService] = useState<ServiceId>('web-design');
-  const [activeSpecimen, setActiveSpecimen] = useState<WorkSpecimen | null>(null);
+  const { currentPath, navigate } = useRouter();
+  const [selectedService, setSelectedService] = useState<ServiceId>(
+    'website-development',
+  );
+  const [activeProject, setActiveProject] = useState<PortfolioProject | null>(
+    null,
+  );
   const [activeLegal, setActiveLegal] = useState<LegalModalType>(null);
 
-  const scrollToContact = () => {
-    const contactElement = document.getElementById('contact');
-    if (contactElement) {
-      const prefersReducedMotion = window.matchMedia(
-        '(prefers-reduced-motion: reduce)',
-      ).matches;
-      contactElement.scrollIntoView({
-        behavior: prefersReducedMotion ? 'auto' : 'smooth',
-        block: 'start',
-      });
+  const handleStartProject = (serviceId?: ServiceId) => {
+    if (serviceId) {
+      setSelectedService(serviceId);
     }
-  };
-
-  const handleInquireService = (serviceId: ServiceId) => {
-    setSelectedService(serviceId);
-    scrollToContact();
+    navigate('/contact');
   };
 
   const handleInquireSimilar = (serviceId: ServiceId) => {
-    setActiveSpecimen(null);
+    setActiveProject(null);
     setSelectedService(serviceId);
-    window.setTimeout(() => {
-      scrollToContact();
-    }, 60);
+    navigate('/contact');
+  };
+
+  const renderPage = () => {
+    switch (currentPath) {
+      case '/services':
+        return <ServicesPage onInquireService={handleStartProject} />;
+      case '/solutions':
+        return <SolutionsPage onInquireService={handleStartProject} />;
+      case '/work':
+        return <WorkPage onSelectProject={setActiveProject} />;
+      case '/technologies':
+        return <TechnologiesPage onStartProject={() => handleStartProject()} />;
+      case '/process':
+        return <ProcessPage onStartProject={() => handleStartProject()} />;
+      case '/about':
+        return (
+          <AboutPage
+            onNavigate={(path) => navigate(path)}
+            onStartProject={() => handleStartProject()}
+          />
+        );
+      case '/faq':
+        return <FaqPage onStartProject={() => handleStartProject()} />;
+      case '/contact':
+        return (
+          <ContactPage
+            selectedService={selectedService}
+            onServiceChange={setSelectedService}
+          />
+        );
+      case '/':
+      default:
+        return (
+          <HomePage
+            onNavigate={navigate}
+            onStartProject={handleStartProject}
+            onSelectProject={setActiveProject}
+          />
+        );
+    }
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F7F5] text-[#111110]">
+    <div className="flex min-h-screen flex-col bg-[#F2F5F8] text-[#0E1116]">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-[#111110] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-[#0E1116] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
       >
         Skip to main content
       </a>
 
-      <Header onStartProject={scrollToContact} />
+      <Header
+        currentPath={currentPath}
+        onNavigate={(path) => navigate(path)}
+        onStartProject={() => handleStartProject()}
+      />
 
-      <main id="main-content">
-        <Hero onStartProject={scrollToContact} />
-        <Services onInquireService={handleInquireService} />
-        <WorkShowcase onSelectWork={setActiveSpecimen} />
-        <ProcessSection />
-        <FaqSection />
-        <ContactSection
-          selectedService={selectedService}
-          onServiceChange={setSelectedService}
-        />
+      <main id="main-content" className="flex-1">
+        {renderPage()}
       </main>
 
-      <Footer onOpenLegal={setActiveLegal} />
+      <Footer
+        onNavigate={(path) => navigate(path)}
+        onOpenLegal={setActiveLegal}
+      />
+
+      <BackToTop />
 
       <WorkModal
-        specimen={activeSpecimen}
-        onClose={() => setActiveSpecimen(null)}
+        project={activeProject}
+        onClose={() => setActiveProject(null)}
         onInquireSimilar={handleInquireSimilar}
       />
 

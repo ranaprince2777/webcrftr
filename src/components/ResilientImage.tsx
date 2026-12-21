@@ -25,10 +25,10 @@ export function ResilientImage({
       <div
         role="img"
         aria-label={alt}
-        className={`flex flex-col items-center justify-center gap-3 bg-[#EFEFEB] p-6 text-center text-[#52524E] ${wrapperClassName}`}
+        className={`flex flex-col items-center justify-center gap-3 bg-[#E9EEF4] p-6 text-center text-[#475261] ${wrapperClassName}`}
       >
         <ImageOff className="h-6 w-6 stroke-[1.5]" aria-hidden="true" />
-        <span className="max-w-[22ch] text-sm font-medium text-[#111110]">
+        <span className="max-w-[24ch] text-sm font-medium text-[#0E1116]">
           {fallbackTitle}
         </span>
       </div>
@@ -36,7 +36,7 @@ export function ResilientImage({
   }
 
   return (
-    <div className={`relative overflow-hidden bg-[#EFEFEB] ${wrapperClassName}`}>
+    <div className={`relative overflow-hidden bg-[#E9EEF4] ${wrapperClassName}`}>
       <img
         src={src}
         alt={alt}

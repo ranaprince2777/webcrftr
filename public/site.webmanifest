@@ -1,0 +1,17 @@
+{
+  "name": "WebCrftr — Digital Technology Studio",
+  "short_name": "WebCrftr",
+  "description": "Web development, custom software, mobile apps, AI automation, and digital transformation by Prince Rana.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F2F5F8",
+  "theme_color": "#0E1116",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%230E1116'/%3E%3Cpath d='M48 60h21l15 54 15-42h12l15 42 15-54h21l-27 78h-18l-12-36-12 36H75L48 60z' fill='%23FFFFFF'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
